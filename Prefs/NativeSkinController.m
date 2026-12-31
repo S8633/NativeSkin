@@ -10,7 +10,7 @@
  [self label:@"给原生输入法按键换皮肤" frame:CGRectMake(16,206,w-32,22) size:14 bold:NO color:[UIColor grayColor]].textAlignment=NSTextAlignmentCenter;
  [self label:@"插件设置" frame:CGRectMake(32,244,w-64,20) size:13 bold:NO color:[UIColor grayColor]];
  UIView*c1=[self card:CGRectMake(16,268,w-32,56)];
- UILabel*l1=[[UILabel alloc]initWithFrame:CGRectMake(16,0,w-1.0.66)]; l1.text=@"启用皮肤"; l1.font=[UIFont boldSystemFontOfSize:16]; [c1 addSubview:l1];
+ UILabel*l1=[[UILabel alloc]initWithFrame:CGRectMake(16,0,w-120,56)]; l1.text=@"启用皮肤"; l1.font=[UIFont boldSystemFontOfSize:16]; [c1 addSubview:l1];
  self.sw=[[UISwitch alloc]initWithFrame:CGRectMake(w-32-66,12,51,31)]; [self.sw addTarget:self action:@selector(toggle:) forControlEvents:UIControlEventValueChanged]; [c1 addSubview:self.sw];
  [self label:@"给原生输入法按键换皮肤。修改后重新打开键盘即可生效，无需注销。" frame:CGRectMake(32,332,w-64,36) size:12 bold:NO color:[UIColor grayColor]];
  [self label:@"导入皮肤" frame:CGRectMake(32,380,w-64,20) size:13 bold:NO color:[UIColor grayColor]];
