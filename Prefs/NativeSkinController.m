@@ -73,7 +73,7 @@
    [self.preview addSubview:k];[self.keys addObject:k];}}
  y+=162;
  [self label:@"导入原理：读取皮肤zip里的ini配置，按键位RECT和键帽图文件名匹配微信输入法9键与26键按键，替换键帽背景与字色；导入后保存到本地，打开键盘时注入生效，无需注销。" y:y h:66 size:12 bold:NO color:[UIColor grayColor]];y+=74;
- [self label:@"原皮换装术 1.1.0 · 作者 songzihao · 适配 iOS 15-16 / Dopamine" y:y h:20 size:12 bold:NO color:[UIColor grayColor]];y+=40;
+ [self label:@"原皮换装术 1.1.1 · 作者 songzihao · 适配 iOS 15-16 / Dopamine" y:y h:20 size:12 bold:NO color:[UIColor grayColor]];y+=40;
  self.scroll.contentSize=CGSizeMake(w,y);
  [self applyPreset:p[@"preset"]?:@"默认白"];
 }
