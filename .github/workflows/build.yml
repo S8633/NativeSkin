@@ -19,8 +19,8 @@ jobs:
           ldid -S deb/var/jb/Library/MobileSubstrate/DynamicLibraries/NativeSkin.dylib
           ldid -S deb/var/jb/Library/PreferenceBundles/NativeSkin.bundle/NativeSkin
           mkdir -p deb/DEBIAN
-          printf 'Package: com.songzihao.nativeskin\nName: 原皮换装术\nVersion: 1.0.9\nArchitecture: iphoneos-arm64\nDescription: 给微信输入法换皮肤，打开键盘立即生效，可直接导入zip后缀的皮肤文件即可使用，适配9键和26键\nMaintainer: songzihao\nAuthor: songzihao\nSection: Tweaks\nDepends: mobilesubstrate\n' > deb/DEBIAN/control
-          dpkg-deb --root-owner-group -b deb com.songzihao.nativeskin_1.0.9_iphoneos-arm64.deb
+          printf 'Package: com.songzihao.nativeskin\nName: 原皮换装术\nVersion: 1.1.0\nArchitecture: iphoneos-arm64\nDescription: 给微信输入法换皮肤，打开键盘立即生效，可直接导入zip后缀的皮肤文件即可使用，适配9键和26键\nMaintainer: songzihao\nAuthor: songzihao\nSection: Tweaks\nDepends: mobilesubstrate\n' > deb/DEBIAN/control
+          dpkg-deb --root-owner-group -b deb com.songzihao.nativeskin_1.1.0_iphoneos-arm64.deb
       - uses: actions/upload-artifact@v4
         with:
           name: NativeSkin-deb
