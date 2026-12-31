@@ -1,0 +1,11 @@
+#import <UIKit/UIKit.h>
+@interface PSListController:UIViewController @end
+@interface NativeSkinController:PSListController<UIDocumentPickerDelegate>@end
+@implementation NativeSkinController
+- (void)viewDidLoad{ [super viewDidLoad]; self.view.backgroundColor=[UIColor systemGroupedBackgroundColor]; self.title=@"原皮换装术";
+ UILabel *l=[[UILabel alloc]initWithFrame:CGRectMake(16,100,self.view.bounds.size.width-32,60)]; l.numberOfLines=0; l.font=[UIFont systemFontOfSize:13]; l.textColor=[UIColor grayColor]; l.text=@"给原生输入法按键换皮肤。修改后重新打开键盘即可生效，无需注销。直接选择微信输入法皮肤 zip，按 ini 配置识别键帽图与字色。"; [self.view addSubview:l];
+ NSArray *t=@[@"启用皮肤",@"导入微信输入法皮肤…",@"清除导入皮肤"];
+ for(int i=0;i<3;i++){ UIButton*b=[UIButton buttonWithType:UIButtonTypeSystem]; b.frame=CGRectMake(16,180+i*64,self.view.bounds.size.width-32,52); b.backgroundColor=[UIColor whiteColor]; b.layer.cornerRadius=12; [b setTitle:t[i] forState:0]; b.tag=i; [b addTarget:self action:@selector(tap:) forControlEvents:UIControlEventTouchUpInside]; [self.view addSubview:b]; } }
+- (void)tap:(UIButton*)b{ if(b.tag==1){ UIDocumentPickerViewController*p=[[UIDocumentPickerViewController alloc]initWithDocumentTypes:@[@"public.zip-archive",@"public.data"] inMode:UIDocumentPickerModeImport]; p.delegate=self; [self presentViewController:p animated:YES completion:nil]; } else { NSMutableDictionary*p=[NSMutableDictionary dictionary]; p[@"enabled"]=b.tag==0?@YES:@NO; [p writeToFile:@"/var/mobile/Library/Preferences/com.songzihao.nativeskin.plist" atomically:YES]; } }
+- (void)documentPicker:(UIDocumentPickerViewController*)c didPickDocumentsAtURLs:(NSArray<NSURL*>*)urls{ NSURL*u=urls.firstObject; BOOL ok=[u startAccessingSecurityScopedResource]; NSData*d=[NSData dataWithContentsOfURL:u]; if(ok)[u stopAccessingSecurityScopedResource]; NSString*dir=@"/var/mobile/Library/NativeSkin"; [[NSFileManager defaultManager]createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil]; BOOL saved=d&&[d writeToFile:[dir stringByAppendingPathComponent:@"skin.zip"] atomically:YES]; UIAlertController*a=[UIAlertController alertControllerWithTitle:saved?@"导入成功":@"导入失败" message:saved?@"重新打开键盘生效":@"没读到文件" preferredStyle:1]; [a addAction:[UIAlertAction actionWithTitle:@"好" style:0 handler:nil]]; [self presentViewController:a animated:YES completion:nil]; }
+@end
