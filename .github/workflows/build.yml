@@ -13,7 +13,7 @@ jobs:
           clang -arch arm64 -isysroot $SDK -miphoneos-version-min=15.0 -dynamiclib -framework UIKit -framework Foundation -o deb/var/jb/Library/MobileSubstrate/DynamicLibraries/NativeSkin.dylib Tweak/Tweak.m
           printf '{ Filter = { Bundles = ( "com.apple.UIKit" ); }; }' > deb/var/jb/Library/MobileSubstrate/DynamicLibraries/NativeSkin.plist
           clang -arch arm64 -isysroot $SDK -miphoneos-version-min=15.0 -framework UIKit -framework Foundation -o deb/var/jb/Applications/NativeSkin.app/NativeSkin Prefs/main.m
-          cp Prefs/Info.plist deb/var/jb/Applications/NativeSkin.app/
+          cp Prefs/Info.plist Prefs/AppIcon*.png deb/var/jb/Applications/NativeSkin.app/
           ldid -S deb/var/jb/Library/MobileSubstrate/DynamicLibraries/NativeSkin.dylib
           ldid -S deb/var/jb/Applications/NativeSkin.app/NativeSkin
           mkdir -p deb/DEBIAN
